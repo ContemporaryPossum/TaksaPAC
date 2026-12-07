@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.taskapac.com/sitemap.xml
+Sitemap: https://www.taskapac.com.my/sitemap.xml

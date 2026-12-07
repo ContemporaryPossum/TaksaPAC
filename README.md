@@ -54,13 +54,13 @@ The repository [ContemporaryPossum/TaksaPAC](https://github.com/ContemporaryPoss
 
 `npm run build` copies every public file into `dist/`, leaving out `README.md` and the config files, and `npx wrangler deploy` serves `dist/` as static assets, applying `_headers` and `404.html`. No packages are installed and no secrets are needed.
 
-**Custom domain.** In **Workers & Pages → taksapac → Settings → Domains & Routes → Add → Custom domain**, add `www.taskapac.com` (and `taskapac.com`). The domain's DNS must be on Cloudflare.
+**Live address: Cloudflare Pages.** `https://www.taskapac.com.my` is served by the Pages project **taskapac** (`taskapac.pages.dev`), built from `main` with build command `npm run build` and output directory `dist`. The Worker above still deploys the same files to `taksapac.alfredwkxuk.workers.dev`.
 
-**Using Cloudflare Pages instead.** Connect the repository in **Workers & Pages → Create → Pages**, set the build command to `npm run build` and the build output directory to `dist`.
+**Domain and email.** The domain `taskapac.com.my`, its nameservers and the centre's email stay with Exabytes. Only the `www` record changed: it is a CNAME to `taskapac.pages.dev`. The main domain (without www) redirects to `https://www.taskapac.com.my/` from the Exabytes hosting. Don't change the main domain's A record, the `mail` record or the MX record, as the email depends on them.
 
 ## Photos
 
-The 20 `photo-*.jpg` files are the centre's own pictures, taken from the photo albums on its old WordPress site. Each one was resized to at most 1200 px wide and re-saved as a JPEG, cutting the set from 6.9 MB to about 1.2 MB. Re-saving also removed the camera metadata (dates, device and any location) from the photos of the children. The site no longer depends on the old WordPress server, so you can switch taskapac.com over to Cloudflare whenever you are ready.
+The 20 `photo-*.jpg` files are the centre's own pictures, taken from the photo albums on its old WordPress site. Each one was resized to at most 1200 px wide and re-saved as a JPEG, cutting the set from 6.9 MB to about 1.2 MB. Re-saving also removed the camera metadata (dates, device and any location) from the photos of the children. The site no longer depends on the old WordPress server.
 
 | File | Where it appears |
 | --- | --- |
@@ -89,7 +89,7 @@ The 20 `photo-*.jpg` files are the centre's own pictures, taken from the photo a
 
 Each row under "A few favourites from the albums" opens a full-screen album: arrows, swipe, keyboard and thumbnails move between photos, and "Next album" steps through all 11. Each album shows up to 6 photos: the row's photo above plus `album-<name>-2.jpg` to `-6.jpg`, picked from the matching album on the old site, compressed the same way (54 files, about 3.7 MB, loaded only when an album is opened). Photos that weren't real photos (screenshots, greeting graphics) were left out.
 
-Titles, descriptions, years, alt text and the original album sizes live in `albums.js`. To add or swap a photo, add its file and its line there. A link such as `https://www.taskapac.com/#album-bomba` opens that album directly, which is handy for sharing on WhatsApp.
+Titles, descriptions, years, alt text and the original album sizes live in `albums.js`. To add or swap a photo, add its file and its line there. A link such as `https://www.taskapac.com.my/#album-bomba` opens that album directly, which is handy for sharing on WhatsApp.
 
 ### Swapping photos
 
